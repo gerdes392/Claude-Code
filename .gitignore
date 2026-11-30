@@ -25,5 +25,10 @@ npm-debug.log*
 .env
 .env.local
 
+# Secrets / API-Keys (nie committen!)
+freellmapi-keys.json
+*keys.json
+*.key
+
 # Claude Code
 .claude/settings.local.json
