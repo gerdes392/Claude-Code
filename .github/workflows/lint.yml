@@ -1,0 +1,46 @@
+name: Lint & Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  markdown:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint Markdown
+        uses: articulate/actions-markdownlint@v1
+        with:
+          config: .markdownlint.json
+          files: '**/*.md'
+
+  html:
+    name: HTML/JS Check (WASSERSPORT)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check HTML exists
+        run: test -f WASSERSPORT/index.html
+      - name: Check JS exists
+        run: test -f WASSERSPORT/script.js
+      - name: Basic JS syntax check
+        run: node --check WASSERSPORT/script.js
+
+  python:
+    name: Python Check (Scripts)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python syntax
+        run: |
+          for f in EINSTELLUNGEN/Scripts/*.py; do
+            python -m py_compile "$f"
+          done
