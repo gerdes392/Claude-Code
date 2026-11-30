@@ -4,7 +4,7 @@
 - Immer auf Deutsch antworten.
 
 ## Was ist das hier?
-Neutrales Projekt-Gerüst auf dem Desktop von Thomas. Noch kein konkretes Projekt — Basis für alles Weitere.
+Neutrales Projekt-Gerüst auf dem Desktop von Thomas. Basis für Bewerbungsmanagement, Wassersport-App und weitere Projekte.
 
 ## Umgebung
 - OS: Windows 11 Home (10.0.22621)
@@ -16,40 +16,58 @@ Neutrales Projekt-Gerüst auf dem Desktop von Thomas. Noch kein konkretes Projek
 - Python: 3.12.10 (installiert; `python-docx` für Word-Generierung)
 
 ## Struktur
-```
+
+```text
 CLAUDE CODE/
 ├─ .vscode/
-│  └─ settings.json      # Format on Save, 2 Spaces, UTF-8, LF
+│  ├─ settings.json      # Format on Save, 2 Spaces, UTF-8, LF
+│  └─ extensions.json    # Empfohlene Extensions
 ├─ .gitignore
-├─ .git/                 # git repo, initialisiert (master, noch kein commit)
+├─ .github/
+│  ├─ workflows/         # CI/CD (optional)
+│  ├─ ISSUE_TEMPLATE/    # Issue-Vorlagen (optional)
+│  └─ PULL_REQUEST_TEMPLATE.md
+├─ .git/                 # git repo, Branch: main
+├─ LICENSE               # MIT License
 ├─ README.md
 ├─ CLAUDE.md             # diese Datei
 ├─ JOBSUCHE/             # Bewerbungsmanagement (Status, Termine, Stellen, Context)
-└─ EINSTELLUNGEN/        # Einstellungs-Unterlagen (Anschreiben, Lebenslauf, Interview, Profile, Scripts)
-   ├─ Anschreiben/
-   ├─ Interview-Vorbereitung/
-   ├─ Lebenslauf/
-   ├─ Profil-Infos/
-   └─ Scripts/
-└─ WASSERSPORT/          # Wassersport-App (wasserstand.html, Open-Meteo, 7 Orte)
-└─ TEST/                 # ( existing, Inhalt unbekannt )
+│  ├─ Status.md
+│  ├─ CHATGPT-CONTEXT.md
+│  ├─ Stellen/
+│  └─ Termine/
+├─ EINSTELLUNGEN/        # Einstellungs-Unterlagen
+│  ├─ Anschreiben/
+│  ├─ Interview-Vorbereitung/
+│  ├─ Lebenslauf/
+│  ├─ Profil-Infos/
+│  └─ Scripts/
+└─ WASSERSPORT/          # Wassersport-App (Open-Meteo, 7 Orte, Wind)
+   ├─ index.html
+   ├─ script.js
+   ├─ styles.css
+   ├─ wasserstand.html
+   └─ wasserstand-barssel.md
 ```
 
 ## Konventionen
 - Format on Save aktiv, 2 Spaces, UTF-8, LF
 - `dist/`, `build/`, `node_modules/`, `.venv/` sind gitignored
-- `.vscode/settings.json` ist getrackt (Ausnahme in .gitignore)
+- `.vscode/settings.json` und `.vscode/extensions.json` sind getrackt (Ausnahme in .gitignore)
 
 ## Offene Punkte / TODO
 - [x] Erster Git-Commit (`caa3425` auf `main`)
 - [x] Sprache/Framework: Python für Dokumente, HTML/JS für Wassersport-App
 - [x] Python installiert (3.12.10, python-docx)
-- [ ] Skills implementieren (interview-prep, anschreiben, lebenslauf, wochenueberblick) — Definitionen stehen, Ausführung folgt bei Aufruf
+- [x] GitHub-Ready: LICENSE, README, CLAUDE.md, extensions.json
+- [ ] Skills implementieren (interview-prep, anschreiben, lebenslauf, wochenueberblick)
+- [ ] GitHub Actions (CI/Lint) ergänzen
 - [ ] Extensions je nach Projekt ergänzen
 
 ## Git
-- Branch: `main`, erster Commit `caa3425` ("initial scaffold")
+- Branch: `main`
 - Git-Identität global: Thomas <gerdes392@gmail.com>
+- Co-Authored-By für Commits: `Claude Code <noreply@anthropic.com>`
 
 ## Skills
 - `/interview-prep <URL>` — Interview-Vorbereitung als Word (Profil-Abgleich, Fragen, Pitch)
