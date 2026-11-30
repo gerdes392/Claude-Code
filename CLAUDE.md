@@ -1,5 +1,8 @@
 # CLAUDE.md — Projekt-Kontext
 
+## Sprache
+- Immer auf Deutsch antworten.
+
 ## Was ist das hier?
 Neutrales Projekt-Gerüst auf dem Desktop von Thomas. Noch kein konkretes Projekt — Basis für alles Weitere.
 
@@ -10,7 +13,7 @@ Neutrales Projekt-Gerüst auf dem Desktop von Thomas. Noch kein konkretes Projek
 - Git: 2.56.1 (via winget installiert)
 - Node.js: v26.13.1 LTS (via winget installiert)
 - npm: 11.20.0
-- Python: noch nicht installiert
+- Python: 3.12.10 (installiert; `python-docx` für Word-Generierung)
 
 ## Struktur
 ```
@@ -21,7 +24,8 @@ CLAUDE CODE/
 ├─ .git/                 # git repo, initialisiert (master, noch kein commit)
 ├─ README.md
 ├─ CLAUDE.md             # diese Datei
-├─ JOBSUCHE/             # ( existing, Inhalt unbekannt )
+├─ JOBSUCHE/             # Bewerbungsmanagement (Status, Termine, Anschreiben, Lebenslauf, Stellen, Interview-Vorbereitung)
+├─ WASSERSPORT/          # Wassersport-App (wasserstand.html, Open-Meteo, 7 Orte)
 └─ TEST/                 # ( existing, Inhalt unbekannt )
 ```
 
@@ -32,15 +36,22 @@ CLAUDE CODE/
 
 ## Offene Punkte / TODO
 - [x] Erster Git-Commit (`caa3425` auf `main`)
-- [ ] Sprache/Framework wählen (React, Python, statisch, CLI, …)
-- [ ] `JOBSUCHE/` und `TEST/` — was soll da rein?
-- [ ] Python installieren, falls gebraucht
+- [x] Sprache/Framework: Python für Dokumente, HTML/JS für Wassersport-App
+- [x] Python installiert (3.12.10, python-docx)
+- [ ] Skills implementieren (interview-prep, anschreiben, lebenslauf, wochenueberblick) — Definitionen stehen, Ausführung folgt bei Aufruf
 - [ ] Extensions je nach Projekt ergänzen
 
 ## Git
 - Branch: `main`, erster Commit `caa3425` ("initial scaffold")
 - Git-Identität global: Thomas <gerdes392@gmail.com>
 
+## Skills
+- `/interview-prep <URL>` — Interview-Vorbereitung als Word (Profil-Abgleich, Fragen, Pitch)
+- `/anschreiben <URL> [--firma "Name"]` — Individuelles Anschreiben (Word + MD)
+- `/lebenslauf [--variante "URL"]` — Master-/Varianten-Lebenslauf (ATS)
+- `/wochenueberblick [--kw 48]` — Wochenübersicht Termine/Bewerbungen
+
 ## Für Claude
 - Bei neuen Aufgaben: erst `CLAUDE.md` lesen, dann loslegen.
 - Bei Projekt-Erweiterung: diese Datei aktuell halten.
+- Bewerbungs-Kontext: `JOBSUCHE/CHATGPT-CONTEXT.md` + Memory (`user-thomas-gerdes`, `project-bewerbungsmanagement`).
