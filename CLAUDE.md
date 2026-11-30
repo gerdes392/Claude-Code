@@ -60,9 +60,10 @@ CLAUDE CODE/
 - [x] Sprache/Framework: Python für Dokumente, HTML/JS für Wassersport-App
 - [x] Python installiert (3.12.10, python-docx)
 - [x] GitHub-Ready: LICENSE, README, CLAUDE.md, extensions.json
-- [ ] Skills implementieren (interview-prep, anschreiben, lebenslauf, wochenueberblick)
-- [ ] GitHub Actions (CI/Lint) ergänzen
+- [x] Skills implementieren (interview-prep, anschreiben, lebenslauf, wochenueberblick) — Stub in `EINSTELLUNGEN/Scripts/skills.py`
+- [x] GitHub Actions (CI/Lint) ergänzt — `.github/workflows/lint.yml`
 - [ ] Extensions je nach Projekt ergänzen
+- [ ] Skills: Word/MD-Generierung vollständig implementieren (python-docx)
 
 ## Git
 - Branch: `main`
