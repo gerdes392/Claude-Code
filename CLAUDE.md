@@ -31,11 +31,15 @@ CLAUDE CODE/
 - `.vscode/settings.json` ist getrackt (Ausnahme in .gitignore)
 
 ## Offene Punkte / TODO
+- [x] Erster Git-Commit (`caa3425` auf `main`)
 - [ ] Sprache/Framework wählen (React, Python, statisch, CLI, …)
 - [ ] `JOBSUCHE/` und `TEST/` — was soll da rein?
 - [ ] Python installieren, falls gebraucht
 - [ ] Extensions je nach Projekt ergänzen
-- [ ] Erster Git-Commit (`git add . && git commit -m "initial scaffold"`)
+
+## Git
+- Branch: `main`, erster Commit `caa3425` ("initial scaffold")
+- Git-Identität global: Thomas <gerdes392@gmail.com>
 
 ## Für Claude
 - Bei neuen Aufgaben: erst `CLAUDE.md` lesen, dann loslegen.
