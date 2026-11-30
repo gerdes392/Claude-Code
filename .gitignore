@@ -1,0 +1,29 @@
+# Abhängigkeiten
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build-Ausgaben
+dist/
+build/
+out/
+
+# Editor / OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs & Env
+*.log
+npm-debug.log*
+.env
+.env.local
+
+# Claude Code
+.claude/settings.local.json
