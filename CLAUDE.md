@@ -24,8 +24,14 @@ CLAUDE CODE/
 ├─ .git/                 # git repo, initialisiert (master, noch kein commit)
 ├─ README.md
 ├─ CLAUDE.md             # diese Datei
-├─ JOBSUCHE/             # Bewerbungsmanagement (Status, Termine, Anschreiben, Lebenslauf, Stellen, Interview-Vorbereitung)
-├─ WASSERSPORT/          # Wassersport-App (wasserstand.html, Open-Meteo, 7 Orte)
+├─ JOBSUCHE/             # Bewerbungsmanagement (Status, Termine, Stellen, Context)
+└─ EINSTELLUNGEN/        # Einstellungs-Unterlagen (Anschreiben, Lebenslauf, Interview, Profile, Scripts)
+   ├─ Anschreiben/
+   ├─ Interview-Vorbereitung/
+   ├─ Lebenslauf/
+   ├─ Profil-Infos/
+   └─ Scripts/
+└─ WASSERSPORT/          # Wassersport-App (wasserstand.html, Open-Meteo, 7 Orte)
 └─ TEST/                 # ( existing, Inhalt unbekannt )
 ```
 
