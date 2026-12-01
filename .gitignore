@@ -30,5 +30,10 @@ freellmapi-keys.json
 *keys.json
 *.key
 
+# Google Calendar OAuth
+EINSTELLUNGEN/Scripts/google_credentials.json
+EINSTELLUNGEN/Scripts/google_token.json
+
 # Claude Code
 .claude/settings.local.json
+!.claude/settings.json
