@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infographic Builder – Bewerbungsmanagement</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --primary: #1e40af;
+  --primary-light: #3b82f6;
+  --accent: #c0392b;
+  --success: #16a34a;
+  --warning: #ea580c;
+  --info: #0891b2;
+  --chart-1: #1e40af;
+  --chart-2: #c0392b;
+  --chart-3: #16a34a;
+  --chart-4: #ea580c;
+  --chart-5: #7c3aed;
+  --chart-6: #0891b2;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-elevated: #334155;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-light: #93c5fd;
+    --accent: #f87171;
+    --success: #4ade80;
+    --warning: #fb923c;
+    --info: #22d3ee;
+    --chart-1: #60a5fa;
+    --chart-2: #f87171;
+    --chart-3: #4ade80;
+    --chart-4: #fb923c;
+    --chart-5: #c084fc;
+    --chart-6: #22d3ee;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4);
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+header { margin-bottom: 24px; }
+h1 { font-size: 1.75rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.subtitle { color: var(--text-muted); font-size: 0.95rem; }
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.toolbar-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.toolbar label { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+.toolbar select, .toolbar input[type="text"] { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.875rem; min-width: 160px; }
+.toolbar button { padding: 8px 16px; border: none; border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-secondary { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-success { background: var(--success); color: white; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.card-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.card-header h3 { font-size: 1rem; font-weight: 600; }
+.card-body { padding: 20px; }
+.chart-container { position: relative; height: 280px; width: 100%; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+.stat-value { font-size: 2rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--bg); }
+tr:hover td { background: var(--bg); }
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.badge-success { background: rgba(22,163,74,0.12); color: var(--success); }
+.badge-warning { background: rgba(234,88,12,0.12); color: var(--warning); }
+.badge-info { background: rgba(8,145,178,0.12); color: var(--info); }
+.badge-danger { background: rgba(192,57,43,0.12); color: var(--accent); }
+.badge-neutral { background: var(--border); color: var(--text-muted); }
+.progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 20px; }
+.timeline-item::before { content: ''; position: absolute; left: -24px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); }
+.timeline-item:last-child::before { border-color: var(--accent); }
+.timeline-date { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+.timeline-title { font-weight: 600; margin-top: 2px; }
+.timeline-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+.legend-color { width: 12px; height: 12px; border-radius: 3px; }
+.tooltip { position: absolute; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.8rem; box-shadow: var(--shadow-lg); pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 100; }
+.tooltip.visible { opacity: 1; }
+.tooltip-title { font-weight: 600; margin-bottom: 4px; }
+.tooltip-row { display: flex; gap: 8px; margin: 2px 0; }
+.tooltip-label { color: var(--text-muted); }
+.tooltip-value { font-weight: 500; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+.empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; opacity: 0.5; }
+@media (max-width: 640px) {
+  .container { padding: 16px; }
+  .toolbar { flex-direction: column; }
+  .chart-container { height: 240px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Infographic Builder</h1>
+<p class="subtitle">Bewerbungsmanagement-Dashboard – Pipeline, Unternehmen, Timeline & Skills</p>
+</header>
+
+<div class="toolbar">
+<div class="toolbar-group">
+<label>Datensatz:</label>
+<select id="datasetSelect">
+<option value="pipeline">Bewerbungs-Pipeline</option>
+<option value="companies">Unternehmens-Vergleich</option>
+<option value="timeline">Interview-Timeline</option>
+<option value="skills">Skill-Matrix</option>
+<option value="salary">Gehaltsspektren</option>
+</select>
+</div>
+<div class="toolbar-group">
+<label>Chart-Typ:</label>
+<select id="chartTypeSelect">
+<option value="bar">Balkendiagramm</option>
+<option value="horizontal-bar">Horizontalbalken</option>
+<option value="radar">Radar/Spider</option>
+<option value="funnel">Trichter</option>
+<option value="timeline">Timeline</option>
+<option value="heatmap">Heatmap</option>
+</select>
+</div>
+<div class="toolbar-group">
+<label>Farbschema:</label>
+<select id="colorSchemeSelect">
+<option value="default">Standard (Blau/Rot/Grün)</option>
+<option value="mono">Monochrom</option>
+<option value="diverging">Divergend</option>
+<option value="status">Status-Farben</option>
+</select>
+</div>
+<div class="toolbar-group" style="margin-left: auto;">
+<button class="btn-primary" id="exportBtn">📥 PNG exportieren</button>
+<button class="btn-secondary" id="resetBtn">Zurücksetzen</button>
+</div>
+</div>
+
+<div class="grid" id="dashboardGrid">
+</div>
+</div>
+
+<svg id="chartsSvg" style="display:none;"></svg>
+
+<script>
+// ============ DATA ============
+const DATA = {
+pipeline: {
+title: "Bewerbungs-Pipeline (Status)",
+description: "Aktuelle Bewerbungen nach Status",
+type: "categorical",
+categories: ["Offen", "Unterlagen gesendet", "Interview terminiert", "Interview geführt", "Angebot", "Abgelehnt"],
+values: [12, 8, 5, 3, 1, 4],
+colors: ["var(--chart-1)", "var(--chart-3)", "var(--chart-5)", "var(--info)", "var(--success)", "var(--accent)"],
+meta: { total: 33, conversionRate: 12.1 }
+},
+companies: {
+title: "Unternehmens-Vergleich – Match-Score",
+description: "Top-Kandidaten für Persona KAM Bauwesen",
+type: "multi-series",
+categories: ["13 Niederlassungen", "Düsseldorf Basis", "Industrie-/Gewerbebau", "GU/Design+Build", "Familiengeführt", "International", "Tech. Vertrieb", "Fassaden-Bezug", "Gehalt 90k+"],
+series: [
+{ name: "Takenaka Europe", values: [10, 10, 10, 9, 10, 10, 9, 8, 10], color: "var(--chart-1)" },
+{ name: "Tholl Gruppe", values: [4, 10, 9, 10, 10, 3, 9, 8, 5], color: "var(--chart-3)" },
+{ name: "BREMER SE", values: [6, 3, 10, 10, 9, 8, 9, 5, 9], color: "var(--chart-5)" },
+{ name: "HARDEN", values: [2, 10, 9, 9, 5, 2, 8, 4, 4], color: "var(--chart-4)" },
+{ name: "Meyer & Bull", values: [3, 2, 10, 9, 9, 3, 8, 5, 5], color: "var(--chart-6)" }
+],
+scores: [9.5, 6.5, 7.0, 4.5, 5.0]
+},
+timeline: {
+title: "Interview-Timeline",
+description: "Geplante & absolvierte Termine",
+type: "timeline",
+items: [
+{ date: "28.11.2026", title: "Bewerbung Persona KAM Bauwesen", desc: "Unterlagen versendet via LinkedIn", status: "done" },
+{ date: "30.11.2026", title: "Einladung Interview Persona", desc: "Telefonat mit Recruiter, Termin fix: 01.12. 14:00", status: "done" },
+{ date: "01.12.2026", title: "Interview Persona Service", desc: "14:00 Uhr – Takenaka-Hypothese prüfen, Gehalt 90k+ verhandeln", status: "current" },
+{ date: "03.12.2026", title: "Follow-up & Dankes-Mail", desc: "Bis 17 Uhr versenden, Next Steps klären", status: "pending" },
+{ date: "08.12.2026", title: "2. Runde / Fachinterview (optional)", desc: "Bei Takenaka: Techn. Leitung / GF", status: "pending" },
+{ date: "15.12.2026", title: "Angebot / Entscheidung", desc: "Gehaltsverhandlung final, Vertragsprüfung", status: "pending" }
+]
+},
+skills: {
+title: "Skill-Matrix – Thomas Gerdes",
+description: "Kernkompetenzen & Relevanz für KAM Bauwesen",
+type: "heatmap",
+categories: ["Fenster/Türen/Fassade", "Techn. Vertrieb/KAM", "Projektleitung", "Akquise/Neukunden", "Nachtragskalkulation", "BIM/Digitalisierung", "Teamführung", "Vertragsrecht/VOB", "Englisch (Verhandlung)", "Netzwerk Bauwesen"],
+levels: [10, 9, 9, 9, 8, 6, 7, 8, 7, 9],
+relevance: [10, 10, 9, 10, 8, 6, 7, 8, 7, 9],
+gaps: [0, 1, 0, 1, 0, 3, 1, 1, 2, 1]
+},
+salary: {
+title: "Gehaltsspektren – Marktvergleich",
+description: "KAM Bauwesen / Generalunternehmer / Systemgeber (Brutto/Jahr)",
+type: "range",
+categories: ["Persona Anzeige", "Takenaka Europe", "Tholl Gruppe", "BREMER SE", "HARDEN", "Meyer & Bull", "Systemgeber (Schüco/Reynaers)", "Marktmedian (StepStone)"],
+min: [70, 85, 75, 80, 70, 72, 80, 78],
+max: [80, 120, 95, 110, 90, 95, 110, 95],
+typical: [75, 100, 85, 95, 80, 83, 92, 85],
+unit: "k€"
+}
+};
+
+// ============ STATE ============
+let currentDataset = 'pipeline';
+let currentChartType = 'bar';
+let currentColorScheme = 'default';
+
+// ============ UTIL ============
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+function applyColorScheme(colors) {
+if (currentColorScheme === 'mono') {
+return colors.map((_, i) => `hsl(214, 84%, ${45 + i * 4}%)`);
+}
+if (currentColorScheme === 'diverging') {
+return colors.map((_, i) => i < colors.length/2 ? `hsl(214, 84%, ${50 - i*5}%)` : `hsl(14, 84%, ${40 + (i-colors.length/2)*5}%)`);
+}
+if (currentColorScheme === 'status') {
+const statusColors = ['var(--success)', 'var(--warning)', 'var(--info)', 'var(--accent)', 'var(--chart-5)', 'var(--chart-6)'];
+return colors.map((_, i) => statusColors[i % statusColors.length]);
+}
+return colors;
+}
+
+function getColors(count) {
+const base = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
+return applyColorScheme(base.slice(0, count));
+}
+
+function resolveColor(cssVar) {
+return getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim() || cssVar;
+}
+
+// ============ RENDERERS ============
+function renderBarChart(data, container) {
+const { categories, values, colors, meta } = data;
+const maxVal = Math.max(...values);
+const width = container.clientWidth;
+const height = 280;
+const padding = { top: 20, right: 20, bottom: 60, left: 60 };
+const chartW = width - padding.left - padding.right;
+const chartH = height - padding.top - padding.bottom;
+const barW = chartW / categories.length * 0.6;
+const gap = chartW / categories.length * 0.4;
+
+let svg = `<svg width="${width}" height="${height}" style="font-family:inherit">
+<defs>
+<linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="var(--primary)" stop-opacity="0.9"/>
+<stop offset="100%" stop-color="var(--primary)" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+<g transform="translate(${padding.left},${padding.top})">`;
+
+// Y axis
+svg += `<line x1="0" y1="0" x2="0" y2="${chartH}" stroke="var(--border)" stroke-width="1"/>`;
+for (let i = 0; i <= 5; i++) {
+const y = chartH - (i/5) * chartH;
+const val = Math.round((i/5) * maxVal);
+svg += `<line x1="-4" y1="${y}" x2="${chartW}" y2="${y}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2"/>`;
+svg += `<text x="-8" y="${y+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${val}</text>`;
+}
+
+// Bars
+categories.forEach((cat, i) => {
+const x = i * (barW + gap) + gap/2;
+const h = (values[i] / maxVal) * chartH;
+const y = chartH - h;
+const color = resolveColor(colors[i % colors.length]);
+svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" ry="4" fill="${color}" data-index="${i}" data-value="${values[i]}" data-label="${cat}" style="cursor:pointer;transition:opacity 0.15s"/>`;
+// Value label
+svg += `<text x="${x + barW/2}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">${values[i]}</text>`;
+// X label
+svg += `<text x="${x + barW/2}" y="${chartH + 18}" text-anchor="middle" font-size="11" fill="var(--text-muted)" style="max-width:${barW+gap}px">${cat}</text>`;
+});
+
+svg += `</g></svg>`;
+container.innerHTML = svg;
+addTooltipHandlers(container.querySelector('svg'), categories, values, colors);
+}
+
+function renderHorizontalBarChart(data, container) {
+const { categories, values, colors, meta } = data;
+const maxVal = Math.max(...values);
+const width = container.clientWidth;
+const height = Math.max(280, categories.length * 45);
+const padding = { top: 20, right: 20, bottom: 40, left: 180 };
+const chartW = width - padding.left - padding.right;
+const chartH = height - padding.top - padding.bottom;
+const barH = chartH / categories.length * 0.7;
+const gap = chartH / categories.length * 0.3;
+
+let svg = `<svg width="${width}" height="${height}" style="font-family:inherit">
+<g transform="translate(${padding.left},${padding.top})">`;
+
+// X axis
+svg += `<line x1="0" y1="${chartH}" x2="${chartW}" y2="${chartH}" stroke="var(--border)" stroke-width="1"/>`;
+for (let i = 0; i <= 5; i++) {
+const x = (i/5) * chartW;
+const val = Math.round((i/5) * maxVal);
+svg += `<line x1="${x}" y1="${chartH}" x2="${x}" y2="${chartH+4}" stroke="var(--border)" stroke-width="0.5"/>`;
+svg += `<text x="${x}" y="${chartH + 18}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${val}</text>`;
+}
+
+categories.forEach((cat, i) => {
+const y = i * (barH + gap) + gap/2;
+const w = (values[i] / maxVal) * chartW;
+const color = resolveColor(colors[i % colors.length]);
+svg += `<rect x="0" y="${y}" width="${w}" height="${barH}" rx="3" ry="3" fill="${color}" data-index="${i}" data-value="${values[i]}" data-label="${cat}" style="cursor:pointer"/>`;
+svg += `<text x="${w + 6}" y="${y + barH/2 + 4}" font-size="11" font-weight="600" fill="var(--text)">${values[i]}</text>`;
+svg += `<text x="-12" y="${y + barH/2 + 4}" text-anchor="end" font-size="11" fill="var(--text)">${cat}</text>`;
+});
+
+svg += `</g></svg>`;
+container.innerHTML = svg;
+addTooltipHandlers(container.querySelector('svg'), categories, values, colors);
+}
+
+function renderRadarChart(data, container) {
+const { categories, series } = data;
+const width = container.clientWidth;
+const height = 280;
+const centerX = width / 2;
+const centerY = height / 2;
+const radius = Math.min(width, height) / 2 - 60;
+const levels = 5;
+const angleStep = (Math.PI * 2) / categories.length;
+
+let svg = `<svg width="${width}" height="${height}" style="font-family:inherit">
+<g transform="translate(${centerX},${centerY})">`;
+
+// Grid
+for (let l = 1; l <= levels; l++) {
+const r = (l / levels) * radius;
+let path = '';
+categories.forEach((_, i) => {
+const angle = i * angleStep - Math.PI/2;
+const x = Math.cos(angle) * r;
+const y = Math.sin(angle) * r;
+path += (i === 0 ? 'M' : 'L') + `${x} ${y}`;
+});
+path += 'Z';
+svg += `<path d="${path}" fill="none" stroke="var(--border)" stroke-width="0.5"/>`;
+}
+
+// Axes
+categories.forEach((cat, i) => {
+const angle = i * angleStep - Math.PI/2;
+const x = Math.cos(angle) * (radius + 15);
+const y = Math.sin(angle) * (radius + 15);
+svg += `<line x1="0" y1="0" x2="${Math.cos(angle)*radius}" y2="${Math.sin(angle)*radius}" stroke="var(--border)" stroke-width="0.5"/>`;
+svg += `<text x="${x}" y="${y + 4}" text-anchor="${Math.cos(angle) > 0 ? 'start' : (Math.cos(angle) < 0 ? 'end' : 'middle')}" font-size="11" fill="var(--text-muted)">${cat}</text>`;
+});
+
+// Series
+series.forEach((s, si) => {
+const color = resolveColor(s.color);
+let path = '';
+s.values.forEach((val, i) => {
+const angle = i * angleStep - Math.PI/2;
+const r = (val / 10) * radius;
+const x = Math.cos(angle) * r;
+const y = Math.sin(angle) * r;
+path += (i === 0 ? 'M' : 'L') + `${x} ${y}`;
+});
+path += 'Z';
+svg += `<path d="${path}" fill="${color}33" stroke="${color}" stroke-width="2" data-series="${si}"/>`;
+// Points
+s.values.forEach((val, i) => {
+const angle = i * angleStep - Math.PI/2;
+const r = (val / 10) * radius;
+const x = Math.cos(angle) * r;
+const y = Math.sin(angle) * r;
+svg += `<circle cx="${x}" cy="${y}" r="4" fill="${color}" stroke="var(--surface)" stroke-width="2" data-series="${si}" data-index="${i}" data-value="${val}" data-label="${categories[i]}" style="cursor:pointer"/>`;
+});
+});
+
+svg += `</g></svg>`;
+container.innerHTML = svg;
+}
+
+function renderFunnelChart(data, container) {
+const { categories, values, colors } = data;
+const width = container.clientWidth;
+const height = 280;
+const padding = { top: 20, right: 40, bottom: 20, left: 40 };
+const chartW = width - padding.left - padding.right;
+const chartH = height - padding.top - padding.bottom;
+const maxVal = Math.max(...values);
+
+let svg = `<svg width="${width}" height="${height}" style="font-family:inherit">
+<g transform="translate(${padding.left},${padding.top})">`;
+
+const stepH = chartH / categories.length;
+categories.forEach((cat, i) => {
+const w = (values[i] / maxVal) * chartW;
+const x = (chartW - w) / 2;
+const y = i * stepH;
+const h = stepH - 4;
+const color = resolveColor(colors[i % colors.length]);
+// Trapezoid
+const nextW = i < categories.length - 1 ? (values[i+1] / maxVal) * chartW : 0;
+const x2 = (chartW - nextW) / 2;
+const path = `M ${x} ${y} L ${x + w} ${y} L ${x2 + nextW} ${y + h} L ${x2} ${y + h} Z`;
+svg += `<path d="${path}" fill="${color}" data-index="${i}" data-value="${values[i]}" data-label="${cat}" style="cursor:pointer;transition:opacity 0.15s"/>`;
+svg += `<text x="${chartW/2}" y="${y + h/2 + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="white" style="text-shadow:0 1px 2px rgba(0,0,0,0.3)">${values[i]}</text>`;
+svg += `<text x="${chartW/2}" y="${y + h/2 - 8}" text-anchor="middle" font-size="11" fill="white" style="text-shadow:0 1px 2px rgba(0,0,0,0.3)">${cat}</text>`;
+});
+
+svg += `</g></svg>`;
+container.innerHTML = svg;
+addTooltipHandlers(container.querySelector('svg'), categories, values, colors);
+}
+
+function renderTimelineChart(data, container) {
+const { items } = data;
+const width = container.clientWidth;
+
+let html = `<div class="timeline" style="font-family:inherit">`;
+items.forEach((item, i) => {
+const statusColors = { done: 'var(--success)', current: 'var(--primary)', pending: 'var(--text-muted)' };
+html += `<div class="timeline-item">
+<div class="timeline-date">${item.date}</div>
+<div class="timeline-title" style="color:${statusColors[item.status] || 'var(--text)'}">${item.title}</div>
+<div class="timeline-desc">${item.desc}</div>
+</div>`;
+});
+html += `</div>`;
+container.innerHTML = html;
+}
+
+function renderHeatmapChart(data, container) {
+const { categories, levels, relevance, gaps } = data;
+const width = container.clientWidth;
+const height = 280;
+const cellW = 50;
+const cellH = 22;
+const padding = { top: 20, left: 180, right: 20, bottom: 40 };
+const chartW = categories.length * cellW;
+const chartH = 3 * cellH + 20;
+
+let svg = `<svg width="${width}" height="${height}" style="font-family:inherit">
+<g transform="translate(${padding.left},${padding.top})">`;
+
+// Y labels
+const rowLabels = ['Aktueller Level', 'Relevanz für Stelle', 'Gap (Relevanz - Level)'];
+const rowData = [levels, relevance, gaps];
+
+rowLabels.forEach((label, ri) => {
+svg += `<text x="-12" y="${ri * (cellH + 10) + cellH/2 + 4}" text-anchor="end" font-size="11" fill="var(--text)">${label}</text>`);
+rowData[ri].forEach((val, ci) => {
+const x = ci * cellW;
+const y = ri * (cellH + 10);
+let color;
+if (ri === 2) {
+color = val <= 0 ? 'var(--success)' : val <= 2 ? 'var(--warning)' : 'var(--accent)';
+} else {
+const intensity = val / 10;
+color = `hsl(214, ${84*intensity}%, ${55 - 20*intensity}%)`;
+}
+svg += `<rect x="${x}" y="${y}" width="${cellW-2}" height="${cellH}" rx="3" fill="${color}" data-row="${ri}" data-col="${ci}" data-value="${val}" data-label="${categories[ci]}" style="cursor:pointer"/>`;
+svg += `<text x="${x + cellW/2}" y="${y + cellH/2 + 3}" text-anchor="middle" font-size="10" font-weight="600" fill="${ri===2 && val>2 ? 'white' : val>7 ? 'white' : 'var(--text)'}">${val}</text>`;
+});
+});
+
+// X labels
+categories.forEach((cat, i) => {
+const x = i * cellW + cellW/2;
+const y = 3 * (cellH + 10) + 16;
+svg += `<text x="${x}" y="${y}" text-anchor="middle" font-size="10" fill="var(--text-muted)" transform="rotate(-45,${x},${y})" style="white-space:nowrap">${cat}</text>`;
+});
+
+svg += `</g></svg>`;
+container.innerHTML = svg;
+addTooltipHandlers(container.querySelector('svg'));
+}
+
+function renderRangeChart(data, container) {
+const { categories, min, max, typical, unit } = data;
+const width = container.clientWidth;
+const height = 280;
+const padding = { top: 20, right: 60, bottom: 40, left: 180 };
+const chartW = width - padding.left - padding.right;
+const chartH = height - padding.top - padding.bottom;
+const allVals = [...min, ...max];
+const minVal = Math.floor(Math.min(...allVals) / 10) * 10;
+const maxVal = Math.ceil(Math.max(...allVals) / 10) * 10;
+const range = maxVal - minVal;
+
+let svg = `<svg width="${width}" height="${height}" style="font-family:inherit">
+<g transform="translate(${padding.left},${padding.top})">`;
+
+// X axis
+svg += `<line x1="0" y1="${chartH}" x2="${chartW}" y2="${chartH}" stroke="var(--border)" stroke-width="1"/>`;
+for (let i = 0; i <= 5; i++) {
+const x = (i/5) * chartW;
+const val = minVal + (i/5) * range;
+svg += `<line x1="${x}" y1="${chartH}" x2="${x}" y2="${chartH+4}" stroke="var(--border)" stroke-width="0.5"/>`;
+svg += `<text x="${x}" y="${chartH + 18}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${val}${unit}</text>`;
+}
+
+categories.forEach((cat, i) => {
+const y = i * (chartH / categories.length) + (chartH / categories.length)/2;
+const barH = chartH / categories.length * 0.5;
+const yPos = y - barH/2;
+const minX = ((min[i] - minVal) / range) * chartW;
+const maxX = ((max[i] - minVal) / range) * chartW;
+const typX = ((typical[i] - minVal) / range) * chartW;
+
+// Range bar
+svg += `<rect x="${minX}" y="${yPos}" width="${maxX - minX}" height="${barH}" rx="3" fill="var(--border)" opacity="0.4"/>`;
+// Typical marker
+svg += `<circle cx="${typX}" cy="${y}" r="6" fill="var(--primary)" stroke="var(--surface)" stroke-width="2" data-index="${i}" data-value="${typical[i]}" data-label="${cat}" data-min="${min[i]}" data-max="${max[i]}" style="cursor:pointer"/>`;
+// Min/Max labels
+svg += `<text x="${minX - 4}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--text-muted)">${min[i]}${unit}</text>`;
+svg += `<text x="${maxX + 4}" y="${y + 4}" font-size="10" fill="var(--text-muted)">${max[i]}${unit}</text>`;
+// Y label
+svg += `<text x="-12" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text)">${cat}</text>`;
+});
+
+svg += `</g></svg>`;
+container.innerHTML = svg;
+addTooltipHandlers(container.querySelector('svg'));
+}
+
+// ============ TOOLTIP ============
+let tooltip = null;
+function ensureTooltip() {
+if (!tooltip) {
+tooltip = document.createElement('div');
+tooltip.className = 'tooltip';
+document.body.appendChild(tooltip);
+}
+return tooltip;
+}
+
+function addTooltipHandlers(svg, categories=[], values=[], colors=[]) {
+if (!svg) return;
+const marks = svg.querySelectorAll('[data-index], [data-col], [data-series]');
+marks.forEach(mark => {
+mark.addEventListener('mousemove', (e) => {
+const t = ensureTooltip();
+t.classList.add('visible');
+let html = '';
+if (mark.dataset.label && mark.dataset.value !== undefined) {
+html += `<div class="tooltip-title">${mark.dataset.label}</div>`;
+html += `<div class="tooltip-row"><span class="tooltip-label">Wert:</span><span class="tooltip-value">${mark.dataset.value}</span></div>`;
+}
+if (mark.dataset.min !== undefined && mark.dataset.max !== undefined) {
+html += `<div class="tooltip-row"><span class="tooltip-label">Range:</span><span class="tooltip-value">${mark.dataset.min} – ${mark.dataset.max} k€</span></div>`;
+html += `<div class="tooltip-row"><span class="tooltip-label">Typisch:</span><span class="tooltip-value">${mark.dataset.value} k€</span></div>`;
+}
+if (mark.dataset.row !== undefined && mark.dataset.col !== undefined) {
+const rowNames = ['Level', 'Relevanz', 'Gap'];
+html += `<div class="tooltip-title">${categories[mark.dataset.col]}</div>`;
+html += `<div class="tooltip-row"><span class="tooltip-label">${rowNames[mark.dataset.row]}:</span><span class="tooltip-value">${mark.dataset.value}</span></div>`;
+}
+if (mark.dataset.series !== undefined) {
+const data = DATA.companies;
+html += `<div class="tooltip-title">${data.series[mark.dataset.series].name}</div>`;
+html += `<div class="tooltip-row"><span class="tooltip-label">${categories[mark.dataset.index]}:</span><span class="tooltip-value">${mark.dataset.value}/10</span></div>`;
+}
+t.innerHTML = html;
+t.style.left = (e.clientX + 12) + 'px';
+t.style.top = (e.clientY - 8) + 'px';
+});
+mark.addEventListener('mouseleave', () => {
+if (tooltip) tooltip.classList.remove('visible');
+});
+mark.addEventListener('mouseenter', () => {
+mark.style.opacity = '0.8';
+});
+mark.addEventListener('mouseleave', () => {
+mark.style.opacity = '1';
+});
+});
+}
+
+// ============ DASHBOARD ============
+function renderDashboard() {
+const grid = $('#dashboardGrid');
+grid.innerHTML = '';
+const data = DATA[currentDataset];
+
+// Determine which chart types are valid for this dataset
+const validTypes = {
+pipeline: ['bar', 'horizontal-bar', 'funnel'],
+companies: ['radar', 'bar', 'horizontal-bar'],
+timeline: ['timeline'],
+skills: ['heatmap', 'bar', 'horizontal-bar', 'radar'],
+salary: ['range', 'bar', 'horizontal-bar']
+};
+
+if (!validTypes[currentDataset].includes(currentChartType)) {
+currentChartType = validTypes[currentDataset][0];
+$('#chartTypeSelect').value = currentChartType;
+}
+
+// Stat cards row
+if (currentDataset === 'pipeline') {
+const card = createCard('Pipeline-Kennzahlen', renderPipelineStats);
+grid.appendChild(card);
+}
+if (currentDataset === 'companies') {
+const card = createCard('Top-Match Scores', renderCompanyScores);
+grid.appendChild(card);
+}
+if (currentDataset === 'salary') {
+const card = createCard('Gehalt-Überblick', renderSalaryStats);
+grid.appendChild(card);
+}
+
+// Main chart
+const chartCard = createCard(data.title, (container) => {
+container.className = 'chart-container';
+renderChart(currentDataset, currentChartType, container);
+}, true);
+grid.appendChild(chartCard);
+
+// Data table
+if (currentDataset !== 'timeline') {
+const tableCard = createCard('Datentabelle', renderDataTable);
+grid.appendChild(tableCard);
+}
+
+// Legend for multi-series
+if (currentDataset === 'companies' && (currentChartType === 'radar' || currentChartType === 'bar')) {
+const legendCard = createCard('Legende', renderCompanyLegend);
+grid.appendChild(legendCard);
+}
+}
+
+function createCard(title, renderFn, isChart=false) {
+const card = document.createElement('div');
+card.className = 'card';
+const header = document.createElement('div');
+header.className = 'card-header';
+header.innerHTML = `<h3>${title}</h3>`;
+card.appendChild(header);
+const body = document.createElement('div');
+body.className = 'card-body';
+if (isChart) body.className = 'chart-container';
+card.appendChild(body);
+renderFn(body);
+return card;
+}
+
+function renderPipelineStats(container) {
+const data = DATA.pipeline;
+const total = data.meta.total;
+const interviewRate = ((data.values[2] + data.values[3]) / total * 100).toFixed(1);
+const offerRate = (data.values[4] / total * 100).toFixed(1);
+container.innerHTML = `
+<div class="stat-grid">
+<div class="stat-card"><div class="stat-value">${total}</div><div class="stat-label">Gesamt Bewerbungen</div></div>
+<div class="stat-card"><div class="stat-value">${data.values[2] + data.values[3]}</div><div class="stat-label">Im Interview-Prozess</div></div>
+<div class="stat-card"><div class="stat-value">${interviewRate}%</div><div class="stat-label">Interview-Quote</div></div>
+<div class="stat-card"><div class="stat-value">${offerRate}%</div><div class="stat-label">Angebots-Quote</div></div>
+<div class="stat-card"><div class="stat-value">${data.values[4]}</div><div class="stat-label">Angebote</div></div>
+<div class="stat-card"><div class="stat-value">${data.meta.conversionRate}%</div><div class="stat-label">Conversion (Anzeige)</div></div>
+</div>`;
+}
+
+function renderCompanyScores(container) {
+const data = DATA.companies;
+container.innerHTML = `
+<div class="stat-grid">
+${data.series.map((s, i) => `
+<div class="stat-card" style="border-left: 4px solid ${resolveColor(s.color)}">
+<div class="stat-value" style="color:${resolveColor(s.color)}">${data.scores[i]}/10</div>
+<div class="stat-label">${s.name}</div>
+</div>`).join('')}
+</div>`;
+}
+
+function renderSalaryStats(container) {
+const data = DATA.salary;
+const avgTypical = (data.typical.reduce((a,b)=>a+b,0)/data.typical.length).toFixed(0);
+container.innerHTML = `
+<div class="stat-grid">
+<div class="stat-card"><div class="stat-value">${avgTypical}k€</div><div class="stat-label">Ø Typisch</div></div>
+<div class="stat-card"><div class="stat-value">${Math.max(...data.max)}k€</div><div class="stat-label">Max. Angebot</div></div>
+<div class="stat-card"><div class="stat-value">${Math.min(...data.min)}k€</div><div class="stat-label">Min. Angebot</div></div>
+<div class="stat-card"><div class="stat-value">${data.categories.length}</div><div class="stat-label">Verglichene Firmen</div></div>
+</div>`;
+}
+
+function renderDataTable(container) {
+const data = DATA[currentDataset];
+let html = '<div class="table-wrapper"><table><thead><tr>';
+
+if (currentDataset === 'pipeline') {
+html += '<th>Status</th><th>Anzahl</th><th>Anteil</th>';
+html += '</tr></thead><tbody>';
+const total = data.meta.total;
+data.categories.forEach((cat, i) => {
+const pct = ((data.values[i]/total)*100).toFixed(1);
+html += `<tr><td>${cat}</td><td>${data.values[i]}</td><td>${pct}%</td></tr>`;
+});
+} else if (currentDataset === 'companies') {
+html += '<th>Kriterium</th>';
+data.series.forEach(s => html += `<th>${s.name}</th>`);
+html += '</tr></thead><tbody>';
+data.categories.forEach((cat, ci) => {
+html += `<tr><td>${cat}</td>`;
+data.series.forEach((s, si) => {
+const val = s.values[ci];
+const color = val >= 8 ? 'var(--success)' : val >= 5 ? 'var(--warning)' : 'var(--accent)';
+html += `<td><span class="badge" style="background:${resolveColor(color)}22;color:${resolveColor(color)}">${val}/10</span></td>`;
+});
+html += '</tr>';
+});
+} else if (currentDataset === 'skills') {
+html += '<th>Skill</th><th>Level</th><th>Relevanz</th><th>Gap</th>';
+html += '</tr></thead><tbody>';
+data.categories.forEach((cat, i) => {
+const gapColor = data.gaps[i] <= 0 ? 'var(--success)' : data.gaps[i] <= 2 ? 'var(--warning)' : 'var(--accent)';
+html += `<tr>
+<td>${cat}</td>
+<td><span class="badge badge-info">${data.levels[i]}/10</span></td>
+<td><span class="badge badge-warning">${data.relevance[i]}/10</span></td>
+<td><span class="badge" style="background:${resolveColor(gapColor)}22;color:${resolveColor(gapColor)}">${data.gaps[i] > 0 ? '+' : ''}${data.gaps[i]}</span></td>
+</tr>`;
+});
+} else if (currentDataset === 'salary') {
+html += '<th>Unternehmen</th><th>Min</th><th>Typisch</th><th>Max</th><th>Spanne</th>';
+html += '</tr></thead><tbody>';
+data.categories.forEach((cat, i) => {
+const span = data.max[i] - data.min[i];
+html += `<tr>
+<td>${cat}</td>
+<td>${data.min[i]}k€</td>
+<td><strong>${data.typical[i]}k€</strong></td>
+<td>${data.max[i]}k€</td>
+<td><span class="badge badge-neutral">${span}k€</span></td>
+</tr>`;
+});
+}
+
+html += '</tbody></table></div>';
+container.innerHTML = html;
+}
+
+function renderCompanyLegend(container) {
+const data = DATA.companies;
+let html = '<div class="legend">';
+data.series.forEach((s, i) => {
+html += `<div class="legend-item"><span class="legend-color" style="background:${resolveColor(s.color)}"></span>${s.name} – ${data.scores[i]}/10</div>`;
+});
+html += '</div>';
+container.innerHTML = html;
+}
+
+function renderChart(dataset, type, container) {
+const data = DATA[dataset];
+switch(type) {
+case 'bar': renderBarChart(data, container); break;
+case 'horizontal-bar': renderHorizontalBarChart(data, container); break;
+case 'radar': renderRadarChart(data, container); break;
+case 'funnel': renderFunnelChart(data, container); break;
+case 'timeline': renderTimelineChart(data, container); break;
+case 'heatmap': renderHeatmapChart(data, container); break;
+case 'range': renderRangeChart(data, container); break;
+default: container.innerHTML = '<div class="empty-state">Chart-Typ nicht verfügbar für diesen Datensatz</div>';
+}
+}
+
+// ============ EXPORT ============
+function exportPNG() {
+const svg = document.querySelector('.chart-container svg');
+if (!svg) return alert('Kein Chart zum Exportieren');
+
+// Clone and inline styles
+const clone = svg.cloneNode(true);
+clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+// Add styles
+const style = document.createElement('style');
+style.textContent = `
+text { font-family: system-ui, -apple-system, sans-serif; }
+`;
+clone.insertBefore(style, clone.firstChild);
+
+const serializer = new XMLSerializer();
+const svgStr = serializer.serializeToString(clone);
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
+const img = new Image();
+const width = svg.clientWidth;
+const height = svg.clientHeight;
+canvas.width = width * 2;
+canvas.height = height * 2;
+ctx.scale(2, 2);
+
+img.onload = () => {
+ctx.drawImage(img, 0, 0, width, height);
+const link = document.createElement('a');
+link.download = `infographic-${currentDataset}-${Date.now()}.png`;
+link.href = canvas.toDataURL('image/png');
+link.click();
+};
+img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
+}
+
+// ============ EVENTS ============
+$('#datasetSelect').addEventListener('change', (e) => {
+currentDataset = e.target.value;
+renderDashboard();
+});
+
+$('#chartTypeSelect').addEventListener('change', (e) => {
+currentChartType = e.target.value;
+renderDashboard();
+});
+
+$('#colorSchemeSelect').addEventListener('change', (e) => {
+currentColorScheme = e.target.value;
+renderDashboard();
+});
+
+$('#exportBtn').addEventListener('click', exportPNG);
+$('#resetBtn').addEventListener('click', () => {
+currentDataset = 'pipeline';
+currentChartType = 'bar';
+currentColorScheme = 'default';
+$('#datasetSelect').value = currentDataset;
+$('#chartTypeSelect').value = currentChartType;
+$('#colorSchemeSelect').value = currentColorScheme;
+renderDashboard();
+});
+
+// Initial render
+renderDashboard();
+
+// Handle resize
+let resizeTimer;
+window.addEventListener('resize', () => {
+clearTimeout(resizeTimer);
+resizeTimer = setTimeout(renderDashboard, 150);
+});
+</script>
+</body>
+</html>
